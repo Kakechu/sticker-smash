@@ -18,6 +18,10 @@ import { ImageSourcePropType, Platform, StyleSheet, View } from "react-native";
 const PlaceholderImage = require("@/assets/images/background.jpg");
 
 export default function Index() {
+  /*
+  The hook useRef is used to create a reference to a value (view in this case) that's not needed for rendering.
+  The view (the image and any stickers it might contain) are saved in the ref. useRef does not cause rerendering (like useState would)
+  */
   const imageRef = useRef<View>(null);
   const [permissionResponse, requestPermission] = MediaLibrary.usePermissions();
   const [selectedImage, setSelectedImage] = useState<string | undefined>(
@@ -79,15 +83,23 @@ export default function Index() {
       }
     } else {
       try {
+        // Use the dom-to-image library to convert the referenced element
+        // into a JPEG image as a data URL (base64 encoded string)
         const dataUrl = await domtoimage.toJpeg(imageRef.current, {
           quality: 0.95,
           width: 320,
           height: 440,
         });
-
+        // Create a temporary invisible <a> element in the DOM
         let link = document.createElement("a");
+
+        // Set the filename that will appear in the browser’s download dialog
         link.download = "sticker-smash.jpeg";
+
+        // Set the href attribute to the generated image data URL
         link.href = dataUrl;
+        // Programmatically trigger a click event on the link
+        // → This automatically starts the image download in the browser
         link.click();
       } catch (e) {
         console.log(e);
