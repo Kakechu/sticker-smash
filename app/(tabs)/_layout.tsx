@@ -46,6 +46,19 @@ export default function TabLayout() {
           ),
         }}
       />
+      <Tabs.Screen
+        name="about-me"
+        options={{
+          title: "About Me",
+          tabBarIcon: ({ color, focused }) => (
+            <Ionicons
+              name={focused ? "person" : "person-outline"}
+              color={color}
+              size={focused ? 28 : 22}
+            />
+          ),
+        }}
+      />
     </Tabs>
   );
 }
